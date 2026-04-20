@@ -1,0 +1,2077 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Banner Studio</title>
+<style data-src="colors_and_type.css">
+/* ==========================================================================
+   YA-MAN Design System — Colors & Type
+   ==========================================================================
+   Derived from ya-man-tokyo-japan.com and ya-man.co.jp. YA-MAN is a premium
+   Japanese beauty-device brand founded in 1978. The visual identity is:
+   - minimal editorial layouts (white space > ornament)
+   - nearly monochrome (black / white / warm ivory) with a champagne-gold
+     accent reserved for premium moments
+   - Noto Sans JP for Japanese-first body text; a wider, engineered Latin
+     display treatment for the YĀMAN logotype and hero moments.
+   ========================================================================== */
+
+/* ---------- Font faces ---------- */
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-Thin.ttf")       format("truetype"); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-ExtraLight.ttf") format("truetype"); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-Light.ttf")      format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-Regular.ttf")    format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-Medium.ttf")     format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-SemiBold.ttf")   format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-Bold.ttf")       format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-ExtraBold.ttf")  format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-Black.ttf")      format("truetype"); font-weight: 900; font-style: normal; font-display: swap; }
+
+:root {
+  /* ---------- Base color palette ---------- */
+  /* Core neutrals — the system lives here 90% of the time */
+  --ink:           #0A0A0A;   /* primary ink, logo, headings */
+  --ink-soft:      #1A1A1A;   /* body on white */
+  --fg-1:          #0A0A0A;   /* primary text */
+  --fg-2:          #5A5A5A;   /* secondary text, captions */
+  --fg-3:          #9A9A9A;   /* tertiary, disclaimers */
+  --fg-muted:      #C8C8C8;   /* placeholder, disabled */
+
+  --bg:            #FFFFFF;   /* primary canvas */
+  --bg-2:          #F7F5F1;   /* warm ivory — hero / section bg */
+  --bg-3:          #EDE9E2;   /* warm ivory-2 */
+  --bg-dark:       #0A0A0A;   /* inverted hero bg */
+  --bg-dark-2:     #1A1A1A;
+
+  --line:          #E6E4DE;   /* hairline on ivory */
+  --line-strong:   #C9C6BE;
+  --line-on-dark:  rgba(255,255,255,0.14);
+
+  /* Brand accents — gold is the signature premium accent */
+  --gold:          #C8A96A;   /* champagne gold — premium CTA / badges */
+  --gold-deep:     #A88945;   /* pressed / hover gold */
+  --gold-soft:     #E6D4A8;   /* gold tint surface */
+  --bronze:        #8C6A3B;   /* Photo PLUS Deep Lift bronze */
+
+  /* Series accents — used sparingly on product pages */
+  --prussian:      #1B3B6F;   /* Photo PLUS Prestige SP */
+  --blue-green:    #2C8A7E;   /* Blue Green Shot / Mask */
+  --aurora:        #E8C547;   /* Aurora Yellow Mask */
+  --rose:          #D8AFA6;   /* cosmetics / softer SKUs */
+
+  /* Semantic */
+  --success:       #2E7D5B;
+  --warning:       #C08A2E;
+  --error:         #B33A3A;
+  --info:          #2B5B8A;
+
+  /* ---------- Typography ---------- */
+  --font-sans:     "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  --font-display:  "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-mono:     ui-monospace, "SF Mono", "Menlo", monospace;
+
+  /* Type scale — editorial, display-led */
+  --fs-eyebrow:    11px;   /* ALL-CAPS section labels */
+  --fs-caption:    12px;
+  --fs-body-s:     13px;
+  --fs-body:       15px;
+  --fs-body-l:     17px;
+  --fs-lead:       19px;
+  --fs-h6:         18px;
+  --fs-h5:         22px;
+  --fs-h4:         28px;
+  --fs-h3:         36px;
+  --fs-h2:         48px;
+  --fs-h1:         64px;
+  --fs-display:    88px;   /* hero "新しい美を" moments */
+
+  /* Line heights — JP text needs generous leading */
+  --lh-tight:      1.15;
+  --lh-snug:       1.35;
+  --lh-normal:     1.7;   /* Japanese body standard */
+  --lh-loose:      2.0;
+
+  /* Letter spacing — YĀMAN loves wide tracking on Latin heads */
+  --tracking-wide:      0.12em;    /* section eyebrows */
+  --tracking-wider:     0.22em;    /* PRODUCTS / ABOUT nav */
+  --tracking-widest:    0.34em;    /* logo-style headings */
+  --tracking-jp:        0.02em;    /* Japanese body */
+  --tracking-tight:     -0.01em;
+
+  /* Weights */
+  --fw-thin:       100;
+  --fw-light:      300;
+  --fw-regular:    400;
+  --fw-medium:     500;
+  --fw-semibold:   600;
+  --fw-bold:       700;
+  --fw-black:      900;
+
+  /* ---------- Spacing ---------- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --space-9:   96px;
+  --space-10:  128px;
+
+  /* ---------- Radii ---------- */
+  --radius-0:   0px;       /* default — YĀMAN prefers sharp corners */
+  --radius-1:   2px;       /* inputs, small chips */
+  --radius-2:   4px;       /* buttons */
+  --radius-3:   8px;       /* cards (rare) */
+  --radius-pill: 999px;    /* capsule CTAs */
+
+  /* ---------- Shadows ---------- */
+  --shadow-0:   none;
+  --shadow-1:   0 1px 2px rgba(10,10,10,0.04);
+  --shadow-2:   0 4px 16px rgba(10,10,10,0.06);
+  --shadow-3:   0 12px 40px rgba(10,10,10,0.10);
+  --shadow-gold: 0 8px 32px rgba(200,169,106,0.28);
+
+  /* ---------- Motion ---------- */
+  --ease-out:      cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:      180ms;
+  --dur-med:       320ms;
+  --dur-slow:      640ms;
+
+  /* ---------- Layout ---------- */
+  --container:     1200px;
+  --container-wide:1440px;
+  --gutter:        24px;
+}
+
+/* ---------- Semantic element styles ---------- */
+html, body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+  background: var(--bg);
+  letter-spacing: var(--tracking-jp);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1 {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+h2, .h2 {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  letter-spacing: 0;
+  color: var(--ink);
+}
+h3, .h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+h4, .h4 {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+h5, .h5 {
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+h6, .h6 {
+  font-size: var(--fs-h6);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+p, .body { font-size: var(--fs-body); line-height: var(--lh-normal); color: var(--fg-1); }
+.body-l  { font-size: var(--fs-body-l); line-height: var(--lh-normal); }
+.lead    { font-size: var(--fs-lead); line-height: var(--lh-normal); font-weight: var(--fw-light); }
+
+.eyebrow {
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.nav-label {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.caption  { font-size: var(--fs-caption); color: var(--fg-2); line-height: var(--lh-snug); }
+.footnote { font-size: 10px; color: var(--fg-3); line-height: var(--lh-snug); }   /* for ※1, ※2 style disclaimers */
+
+.display {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-thin);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.08;
+}
+
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+
+/* Logo-style treatment — YĀMAN Latin characters */
+.logo-type {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+</style>
+<style data-src="studio.css">
+/* YA-MAN Live Banner Studio — app chrome */
+
+:root {
+  --gold-intensity: 1;      /* Tweak — 0..1.4 */
+  --theme-bg: #F7F5F1;      /* ivory default */
+  --theme-surface: #FFFFFF;
+  --theme-ink: #0A0A0A;
+  --theme-fg-2: #5A5A5A;
+  --theme-line: #E6E4DE;
+  --theme-line-strong: #C9C6BE;
+}
+
+html.dark {
+  --theme-bg: #0A0A0A;
+  --theme-surface: #141414;
+  --theme-ink: #F7F5F1;
+  --theme-fg-2: #A5A29A;
+  --theme-line: rgba(255,255,255,0.10);
+  --theme-line-strong: rgba(255,255,255,0.22);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100vh; background: var(--theme-bg); color: var(--theme-ink); }
+body { font-family: var(--font-sans); overflow: hidden; }
+
+button { font-family: inherit; color: inherit; }
+
+/* ---------- App layout ---------- */
+.app {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  grid-template-rows: 56px 1fr;
+  height: 100vh;
+  width: 100vw;
+}
+
+.topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--theme-line);
+  background: var(--theme-surface);
+  position: relative;
+  z-index: 10;
+}
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topbar .brand img {
+  height: 18px;
+  filter: var(--logo-filter, none);
+}
+html.dark .topbar .brand img { filter: invert(1); }
+.topbar .brand .divider { width: 1px; height: 18px; background: var(--theme-line-strong); }
+.topbar .brand .app-name {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--theme-fg-2);
+}
+.topbar .brand .app-name b { color: var(--theme-ink); font-weight: 500; letter-spacing: 0.3em; }
+
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.topbar-actions .help {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--theme-fg-2);
+}
+
+/* ---------- Template rail (left) ---------- */
+.rail {
+  grid-row: 2;
+  background: var(--theme-surface);
+  border-right: 1px solid var(--theme-line);
+  overflow-y: auto;
+  padding: 24px 0;
+}
+.rail h3 {
+  margin: 0 24px 16px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--theme-fg-2);
+  font-weight: 500;
+}
+.rail h3 .count { color: var(--theme-fg-2); opacity: 0.6; margin-left: 8px; }
+.rail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 18px;
+}
+.rail-item {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border: 1px solid var(--theme-line);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+.rail-item:hover { transform: translateY(-2px); }
+.rail-item.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.rail-item .tile-inner {
+  position: absolute;
+  inset: 0;
+  transform: scale(0.195);
+  transform-origin: top left;
+  width: calc(100% / 0.195);
+  height: calc(100% / 0.195);
+  pointer-events: none;
+}
+.rail-item .tile-label {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0,0,0,0.55);
+  padding: 2px 6px;
+  font-weight: 500;
+}
+.rail-item.active .tile-label { background: var(--gold); color: #0A0A0A; }
+
+/* ---------- Stage (center) ---------- */
+.stage {
+  grid-row: 2;
+  position: relative;
+  background: var(--theme-bg);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(200,169,106,0.06), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(10,10,10,0.04), transparent 35%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 32px;
+}
+html.dark .stage {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(200,169,106,0.10), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(255,255,255,0.04), transparent 35%);
+}
+
+.stage-meta {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--theme-fg-2);
+  pointer-events: none;
+}
+.stage-meta .label { color: var(--theme-fg-2); }
+.stage-meta .value { color: var(--theme-ink); font-weight: 500; }
+
+.phone-shell {
+  position: relative;
+  width: 360px;
+  height: 780px;
+  background: #000;
+  border-radius: 44px;
+  padding: 10px;
+  box-shadow:
+    0 30px 80px rgba(10,10,10,0.25),
+    0 0 0 1px rgba(0,0,0,0.2);
+}
+html.dark .phone-shell {
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08);
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #111;
+}
+
+/* ---------- Panel (right) ---------- */
+.panel {
+  grid-row: 2;
+  background: var(--theme-surface);
+  border-left: 1px solid var(--theme-line);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.steps {
+  display: flex;
+  border-bottom: 1px solid var(--theme-line);
+  background: var(--theme-surface);
+}
+.step-tab {
+  flex: 1;
+  padding: 14px 8px;
+  text-align: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 180ms, border-color 180ms, background 180ms;
+  color: var(--theme-fg-2);
+}
+.step-tab .n {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  display: block;
+  margin-bottom: 2px;
+  opacity: 0.7;
+}
+.step-tab .name {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.step-tab.active {
+  color: var(--theme-ink);
+  border-bottom-color: var(--gold);
+}
+.step-tab.done { color: var(--theme-ink); }
+.step-tab.done .n::before { content: "✓ "; color: var(--gold); }
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 22px 120px;
+}
+
+.panel-footer {
+  border-top: 1px solid var(--theme-line);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--theme-surface);
+}
+
+/* ---------- Form primitives ---------- */
+.field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.field-label {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--theme-fg-2);
+  font-weight: 500;
+}
+.field-hint {
+  font-size: 11px;
+  color: var(--theme-fg-2);
+  line-height: 1.5;
+  margin-top: -2px;
+}
+.text-input, .text-area {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-line-strong);
+  background: var(--theme-bg);
+  color: var(--theme-ink);
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 180ms;
+  width: 100%;
+}
+.text-input:focus, .text-area:focus { border-color: var(--theme-ink); }
+.text-area { resize: vertical; min-height: 64px; line-height: 1.5; }
+
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; min-width: 0; }
+
+.btn {
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  border: 1px solid var(--theme-ink);
+  background: var(--theme-ink);
+  color: var(--theme-bg);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: transform 180ms, background 180ms;
+}
+.btn:hover { background: #000; }
+.btn:active { transform: scale(0.98); }
+.btn.ghost {
+  background: transparent;
+  color: var(--theme-ink);
+}
+.btn.gold {
+  background: var(--gold);
+  color: #0A0A0A;
+  border-color: var(--gold);
+  box-shadow: 0 4px 16px rgba(200,169,106,calc(0.28 * var(--gold-intensity)));
+}
+.btn.gold:hover { background: var(--gold-deep); }
+.btn.small { padding: 8px 12px; font-size: 11px; }
+
+/* chip group */
+.chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 7px 12px;
+  font-size: 12px;
+  border: 1px solid var(--theme-line-strong);
+  background: transparent;
+  color: var(--theme-ink);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 180ms;
+  font-weight: 400;
+}
+.chip:hover { border-color: var(--theme-ink); }
+.chip.active {
+  background: var(--theme-ink);
+  color: var(--theme-bg);
+  border-color: var(--theme-ink);
+}
+
+/* swatches */
+.swatch-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid var(--theme-line);
+  transition: transform 180ms;
+}
+.swatch:hover { transform: scale(1.1); }
+.swatch.active::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid var(--theme-ink);
+  border-radius: 50%;
+}
+
+/* Shape selector big tiles */
+.shape-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.shape-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--theme-bg);
+  border: 1px solid var(--theme-line-strong);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 180ms;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--theme-fg-2);
+  padding: 10px;
+}
+.shape-tile:hover { border-color: var(--theme-ink); }
+.shape-tile.active {
+  border-color: var(--gold);
+  color: var(--theme-ink);
+  background: color-mix(in oklab, var(--gold) 8%, var(--theme-bg));
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.shape-tile svg { width: 46px; height: 46px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+/* template grid in step 1 (variations within a shape) */
+.variation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.var-tile {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border: 1px solid var(--theme-line);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 180ms, border-color 180ms;
+}
+.var-tile:hover { transform: translateY(-2px); }
+.var-tile.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.var-tile .tile-inner {
+  position: absolute;
+  inset: 0;
+  transform: scale(0.13);
+  transform-origin: top left;
+  width: calc(100% / 0.13);
+  height: calc(100% / 0.13);
+  pointer-events: none;
+}
+
+/* image slots */
+.image-slot {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--theme-bg);
+  border: 1px dashed var(--theme-line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--theme-fg-2);
+  cursor: pointer;
+  overflow: hidden;
+  flex-direction: column;
+  gap: 6px;
+}
+.image-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.image-slot svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.3; }
+.image-slot .remove-img {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(10,10,10,0.75);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  border: none;
+  cursor: pointer;
+}
+
+/* size slider */
+.slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--theme-line-strong);
+  outline: none;
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--theme-ink);
+  cursor: pointer;
+  border: 2px solid var(--theme-surface);
+  box-shadow: 0 0 0 1px var(--theme-ink);
+}
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--theme-ink);
+  cursor: pointer;
+  border: 2px solid var(--theme-surface);
+}
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.slider-value {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-fg-2);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* seg control */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--theme-line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.seg button {
+  padding: 7px 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--theme-fg-2);
+  border-right: 1px solid var(--theme-line-strong);
+}
+.seg button:last-child { border-right: none; }
+.seg button.active { background: var(--theme-ink); color: var(--theme-bg); }
+
+/* section dividers */
+.section-divider {
+  margin: 28px 0 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--theme-line);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--theme-fg-2);
+  font-weight: 500;
+}
+
+/* Field cards (STEP 2 per-text-field editor) */
+.field-card {
+  border: 1px solid var(--theme-line);
+  background: var(--theme-surface);
+  padding: 12px 14px 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+.field-card:hover { border-color: var(--theme-line-strong); }
+.field-card.sel {
+  border-color: var(--gold, #C8A96A);
+  box-shadow: 0 0 0 1px var(--gold, #C8A96A) inset;
+}
+.field-card.hidden { opacity: 0.5; }
+.field-card .text-input,
+.field-card .text-area { margin-bottom: 8px; }
+.field-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: nowrap;
+}
+.field-card-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--theme-fg-2);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+.field-card-title .dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+}
+.field-card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.mini-btn {
+  background: transparent;
+  border: 1px solid var(--theme-line-strong);
+  padding: 3px 8px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 2px;
+  color: var(--theme-fg-2);
+  line-height: 1.4;
+}
+.mini-btn:hover { border-color: var(--theme-ink); color: var(--theme-ink); }
+.mini-btn.toggle.on { background: var(--theme-ink); color: var(--theme-bg); border-color: var(--theme-ink); }
+.mini-btn.toggle.off { opacity: 0.7; }
+
+.slider-row.compact { gap: 8px; }
+.slider-row .slider-tag {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--theme-fg-2);
+  min-width: 36px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mini-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--theme-fg-2);
+  margin: 10px 0 6px;
+}
+.swatch.tiny { width: 22px; height: 22px; }
+.swatch.tiny.active { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.font-select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13px;
+  border: 1px solid var(--theme-line-strong);
+  background: var(--theme-surface);
+  color: var(--theme-ink);
+  border-radius: 2px;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+.font-select:focus { outline: none; border-color: var(--theme-ink); }
+
+/* Tweaks window */
+.tweaks-window {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 280px;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-line-strong);
+  box-shadow: 0 20px 60px rgba(10,10,10,0.2);
+  padding: 18px 18px 20px;
+  z-index: 100;
+  animation: tweaks-in 320ms var(--ease-out);
+}
+@keyframes tweaks-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tweaks-window h4 {
+  margin: 0 0 14px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--theme-fg-2);
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tweaks-window h4 button {
+  background: transparent;
+  border: none;
+  color: var(--theme-fg-2);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+.tweak-row { margin-bottom: 14px; }
+.tweak-row:last-child { margin-bottom: 0; }
+.tweak-row .field-label { margin-bottom: 6px; }
+
+/* toast */
+.toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--theme-ink);
+  color: var(--theme-bg);
+  padding: 10px 18px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  border-radius: 2px;
+  z-index: 200;
+  animation: toast-in 320ms var(--ease-out);
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* responsive — keep it simple, lock layout above 1200, stack below */
+@media (max-width: 1200px) {
+  .app { grid-template-columns: 240px 1fr 360px; }
+  .phone-shell { transform: scale(0.88); transform-origin: center; }
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;500;700;900&family=M+PLUS+1p:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Zen+Old+Mincho:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700;800&family=Kaisei+Decol:wght@400;500;700&family=Rampart+One&family=Reggae+One&family=RocknRoll+One&family=Dela+Gothic+One&family=Potta+One&family=Yusei+Magic&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/html-to-image@1.11.13/dist/html-to-image.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#0A0A0A"/>
+  <circle cx="200" cy="180" r="90" fill="#C8A96A"/>
+  <text x="200" y="195" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="700" fill="#0A0A0A">SALE</text>
+  <text x="200" y="310" text-anchor="middle" font-family="sans-serif" font-size="20" letter-spacing="6" fill="#F7F5F1">BANNER STUDIO</text>
+</svg>
+</template>
+<div id="root"></div>
+
+<script type="text/babel" data-src="src/templates.jsx">
+/* ===========================================================
+   Shapes — the design primitive. 20 shapes across 5 families.
+   Each shape is a self-contained SVG-ish wrapper that the text
+   & optional image slot into.
+   =========================================================== */
+
+const SHAPES = [
+  // ---------- CIRCLE FAMILY (5) ----------
+  { id: 'circle',        label: '丸',            family: 'circle' },
+  { id: 'circle-ring',   label: '丸（リング）',   family: 'circle' },
+  { id: 'circle-double', label: '二重丸',        family: 'circle' },
+  { id: 'circle-half',   label: '半円（上）',     family: 'circle' },
+  { id: 'starburst',     label: '閃光（ギザギザ）', family: 'circle' },
+
+  // ---------- SQUARE FAMILY (5) ----------
+  { id: 'square',        label: 'スクエア',       family: 'square' },
+  { id: 'square-outline',label: 'スクエア（枠）', family: 'square' },
+  { id: 'square-rounded',label: '角丸スクエア',   family: 'square' },
+  { id: 'diamond',       label: 'ダイヤ (45°回転)', family: 'square' },
+  { id: 'hexagon',       label: '六角形',         family: 'square' },
+
+  // ---------- WIDE / BAR FAMILY (5) ----------
+  { id: 'wide-top',      label: '横長（上部）',    family: 'wide' },
+  { id: 'wide-bottom',   label: '横長（下部）',    family: 'wide' },
+  { id: 'wide-pill',     label: '横長カプセル',    family: 'wide' },
+  { id: 'ribbon',        label: 'リボン',         family: 'wide' },
+  { id: 'tag',           label: '値札タグ',       family: 'wide' },
+
+  // ---------- TEXT-ONLY FAMILY (5) ----------
+  { id: 'text-center',   label: 'テキスト中央',    family: 'text' },
+  { id: 'text-top',      label: 'テキスト上寄せ',  family: 'text' },
+  { id: 'text-bottom',   label: 'テキスト下寄せ',  family: 'text' },
+  { id: 'text-dividers', label: 'ライン挟み',     family: 'text' },
+  { id: 'text-stacked',  label: '縦積みタイトル',  family: 'text' },
+];
+
+const FAMILIES = [
+  { id: 'circle', label: '丸系',    sub: 'Circle' },
+  { id: 'square', label: '四角系',  sub: 'Square' },
+  { id: 'wide',   label: '横長系',  sub: 'Wide / Bar' },
+  { id: 'text',   label: 'テキストのみ', sub: 'Text only' },
+];
+
+const ACCENT_PRESETS = [
+  // --- Classic / brand-safe ---
+  { id: 'gold',    label: 'ゴールド',   fg: '#C8A96A', ink: '#0A0A0A' },
+  { id: 'ink',     label: '黒',         fg: '#0A0A0A', ink: '#FFFFFF' },
+  { id: 'white',   label: '白',         fg: '#FFFFFF', ink: '#0A0A0A' },
+  { id: 'ivory',   label: 'アイボリー', fg: '#F7F5F1', ink: '#0A0A0A' },
+  { id: 'prussian',label: 'ネイビー',   fg: '#1B3B6F', ink: '#FFFFFF' },
+  { id: 'bluegreen',label: 'ブルーグリーン', fg: '#2C8A7E', ink: '#FFFFFF' },
+  { id: 'rose',    label: 'ローズ',     fg: '#D8AFA6', ink: '#0A0A0A' },
+  // --- VIVID / ド派手 ---
+  { id: 'red',     label: 'レッド',     fg: '#E5002D', ink: '#FFFFFF' },
+  { id: 'hotpink', label: 'ホットピンク', fg: '#FF2D87', ink: '#FFFFFF' },
+  { id: 'magenta', label: 'マゼンタ',   fg: '#D500F9', ink: '#FFFFFF' },
+  { id: 'purple',  label: 'パープル',   fg: '#6A00E0', ink: '#FFFFFF' },
+  { id: 'cobalt',  label: 'コバルト',   fg: '#0055FF', ink: '#FFFFFF' },
+  { id: 'cyan',    label: 'シアン',     fg: '#00D4FF', ink: '#0A0A0A' },
+  { id: 'lime',    label: 'ライム',     fg: '#C6FF00', ink: '#0A0A0A' },
+  { id: 'neon',    label: 'ネオングリーン', fg: '#00FF85', ink: '#0A0A0A' },
+  { id: 'yellow',  label: 'イエロー',   fg: '#FFD400', ink: '#0A0A0A' },
+  { id: 'orange',  label: 'オレンジ',   fg: '#FF6A00', ink: '#FFFFFF' },
+  { id: 'tomato',  label: 'トマト',     fg: '#FF3B30', ink: '#FFFFFF' },
+];
+
+const BG_PRESETS = [
+  { id: 'transparent', label: '透過', bg: 'transparent', fg: '#0A0A0A', fg2: '#5A5A5A' },
+  { id: 'dark',  label: 'ダーク',   bg: '#0A0A0A', fg: '#FFFFFF', fg2: '#D8D5CE' },
+  { id: 'ivory', label: 'アイボリー', bg: '#F7F5F1', fg: '#0A0A0A', fg2: '#5A5A5A' },
+  { id: 'light', label: 'ホワイト', bg: '#FFFFFF', fg: '#0A0A0A', fg2: '#5A5A5A' },
+];
+
+const FONT_WEIGHTS = [
+  { id: 300, label: 'Light' },
+  { id: 400, label: 'Regular' },
+  { id: 500, label: 'Medium' },
+  { id: 700, label: 'Bold' },
+  { id: 900, label: 'Black' },
+];
+
+/* Font families — loaded via Google Fonts in the HTML head.
+   family = CSS font-family string. label = UI label.
+   mood = quick descriptor for the user. */
+const FONT_FAMILIES = [
+  { id: 'noto',       label: 'Noto Sans JP',     mood: '汎用・綺麗',     family: '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif' },
+  { id: 'notoserif',  label: 'Noto Serif JP',    mood: '高級感・上品',   family: '"Noto Serif JP", "Hiragino Mincho ProN", serif' },
+  { id: 'mplus',      label: 'M PLUS 1p',        mood: 'モダン・幾何学', family: '"M PLUS 1p", sans-serif' },
+  { id: 'mplusround', label: 'M PLUS Rounded',   mood: '柔らか・可愛い', family: '"M PLUS Rounded 1c", sans-serif' },
+  { id: 'zenkaku',    label: 'Zen Kaku Gothic',  mood: '王道・安心感',   family: '"Zen Kaku Gothic New", sans-serif' },
+  { id: 'zenmaru',    label: 'Zen Maru Gothic',  mood: '丸ゴシック',     family: '"Zen Maru Gothic", sans-serif' },
+  { id: 'zenold',     label: 'Zen Old Mincho',   mood: '古風・和風明朝', family: '"Zen Old Mincho", serif' },
+  { id: 'shippori',   label: 'Shippori Mincho',  mood: '凛とした明朝',   family: '"Shippori Mincho", serif' },
+  { id: 'kaisei',     label: 'Kaisei Decol',     mood: '装飾明朝・レトロ', family: '"Kaisei Decol", serif' },
+  { id: 'rampart',    label: 'Rampart One',      mood: '立体・インパクト', family: '"Rampart One", sans-serif' },
+  { id: 'reggae',     label: 'Reggae One',       mood: 'ポップ・太',     family: '"Reggae One", sans-serif' },
+  { id: 'rocknroll',  label: 'RocknRoll One',    mood: '勢い・昭和レトロ', family: '"RocknRoll One", sans-serif' },
+  { id: 'dela',       label: 'Dela Gothic One',  mood: '極太・爆裂感',   family: '"Dela Gothic One", sans-serif' },
+  { id: 'potta',      label: 'Potta One',        mood: '手書きポップ',   family: '"Potta One", sans-serif' },
+  { id: 'yusei',      label: 'Yusei Magic',      mood: '手書き風',       family: '"Yusei Magic", sans-serif' },
+];
+
+const DEFAULT_TEXT = {
+  eyebrow: 'LIMITED',
+  headline: 'テキストを入力',
+  subhead: 'サブテキスト',
+  price: '',
+};
+
+const DEFAULT_POSITIONS = {
+  eyebrow:  { x: 0.5, y: 0.36, size: 1, visible: true },
+  headline: { x: 0.5, y: 0.48, size: 1, visible: true },
+  subhead:  { x: 0.5, y: 0.58, size: 1, visible: true },
+  price:    { x: 0.5, y: 0.68, size: 1, visible: true },
+};
+
+Object.assign(window, { SHAPES, FAMILIES, ACCENT_PRESETS, BG_PRESETS, FONT_WEIGHTS, FONT_FAMILIES, DEFAULT_TEXT, DEFAULT_POSITIONS });
+
+</script>
+<script type="text/babel" data-src="src/banner.jsx">
+/* ===========================================================
+   Banner.jsx — renders a shape backdrop with individually
+   positioned & sized text fields. Each text field has:
+     { x, y, size, visible }   (x,y in 0..1 of canvas)
+   Drag and resize handled in preview layer.
+   =========================================================== */
+
+const W = 360, H = 640;
+
+function hexA(hex, alpha) {
+  if (!hex || hex === 'transparent') return `rgba(200,169,106,${alpha})`;
+  const h = hex.replace('#', '');
+  const r = parseInt(h.substring(0, 2), 16);
+  const g = parseInt(h.substring(2, 4), 16);
+  const b = parseInt(h.substring(4, 6), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+const TEXT_FIELDS = [
+  { key: 'eyebrow',  label: 'EYEBROW',  baseSize: 11, weight: 500,  tracking: '0.28em', upper: true,  defaultColor: 'accent' },
+  { key: 'headline', label: '見出し',    baseSize: 26, weight: null, tracking: '0.01em', upper: false, defaultColor: 'fg' },
+  { key: 'subhead',  label: 'サブ',      baseSize: 13, weight: 400,  tracking: '0.02em', upper: false, defaultColor: 'fg' },
+  { key: 'price',    label: '価格',      baseSize: 32, weight: 700,  tracking: '-0.01em', upper: false, defaultColor: 'accent' },
+];
+
+// Resolve a text color token to an actual CSS color.
+// Values: 'accent' | 'fg' | 'ink' | 'white' | hex string (e.g. '#FF2D87')
+function resolveColor(token, cfg) {
+  if (!token) return cfg.bg.fg;
+  if (token === 'accent') return cfg.accent.fg;
+  if (token === 'fg')     return cfg.bg.fg;
+  if (token === 'ink')    return '#0A0A0A';
+  if (token === 'white')  return '#FFFFFF';
+  if (typeof token === 'string' && token.startsWith('#')) return token;
+  return cfg.bg.fg;
+}
+
+function textStyle(f, cfg, pos) {
+  const token = cfg.colors?.[f.key] ?? f.defaultColor;
+  const color = resolveColor(token, cfg);
+  const w = f.weight ?? cfg.fontWeight;
+  const fam = cfg.fonts?.[f.key];
+  const family = (FONT_FAMILIES.find(x => x.id === fam) || FONT_FAMILIES.find(x => x.id === cfg.fontFamily) || FONT_FAMILIES[0]).family;
+  return {
+    position: 'absolute',
+    left: `${pos.x * 100}%`,
+    top: `${pos.y * 100}%`,
+    transform: 'translate(-50%, -50%)',
+    fontSize: f.baseSize * pos.size,
+    fontWeight: w,
+    fontFamily: family,
+    letterSpacing: f.tracking,
+    textTransform: f.upper ? 'uppercase' : 'none',
+    color,
+    textAlign: 'center',
+    whiteSpace: 'pre-wrap',
+    lineHeight: f.key === 'headline' ? 1.2 : 1.4,
+    maxWidth: W - 32,
+    pointerEvents: 'none',
+    userSelect: 'none',
+  };
+}
+
+function Banner({ cfg }) {
+  const style = {
+    position: 'relative', width: W, height: H,
+    fontFamily: 'var(--font-sans)', color: cfg.bg.fg,
+    overflow: 'hidden', fontWeight: cfg.fontWeight,
+  };
+  return (
+    <div style={style}>
+      {renderShape(cfg)}
+      {/* text overlay */}
+      {TEXT_FIELDS.map(f => {
+        const v = cfg[f.key];
+        if (!v) return null;
+        const pos = cfg.positions?.[f.key] || defaultPosition(f.key, cfg.shapeId);
+        if (pos.visible === false) return null;
+        return <div key={f.key} style={textStyle(f, cfg, pos)}>{v}</div>;
+      })}
+    </div>
+  );
+}
+
+/* Default positions tuned per-shape family */
+function defaultPosition(key, shapeId) {
+  const fam = SHAPES.find(s => s.id === shapeId)?.family || 'circle';
+  const D = {
+    circle: { eyebrow: {x:0.5,y:0.36}, headline: {x:0.5,y:0.5}, subhead: {x:0.5,y:0.6}, price: {x:0.5,y:0.7} },
+    square: { eyebrow: {x:0.5,y:0.36}, headline: {x:0.5,y:0.5}, subhead: {x:0.5,y:0.6}, price: {x:0.5,y:0.7} },
+    wide:   { eyebrow: {x:0.5,y:0.08}, headline: {x:0.5,y:0.14}, subhead: {x:0.5,y:0.2}, price: {x:0.5,y:0.26} },
+    text:   { eyebrow: {x:0.5,y:0.35}, headline: {x:0.5,y:0.5}, subhead: {x:0.5,y:0.6}, price: {x:0.5,y:0.7} },
+  };
+  return { ...D[fam][key], size: 1, visible: true };
+}
+
+/* ---------------- SHAPE BACKDROPS ---------------- */
+function renderShape(cfg) {
+  const { shapeId } = cfg;
+  switch (shapeId) {
+    case 'circle':         return <CircleShape cfg={cfg}/>;
+    case 'circle-ring':    return <CircleRing cfg={cfg}/>;
+    case 'circle-double':  return <CircleDouble cfg={cfg}/>;
+    case 'circle-half':    return <CircleHalf cfg={cfg}/>;
+    case 'starburst':      return <Starburst cfg={cfg}/>;
+    case 'square':         return <SquareShape cfg={cfg}/>;
+    case 'square-outline': return <SquareOutline cfg={cfg}/>;
+    case 'square-rounded': return <SquareRounded cfg={cfg}/>;
+    case 'diamond':        return <Diamond cfg={cfg}/>;
+    case 'hexagon':        return <Hexagon cfg={cfg}/>;
+    case 'wide-top':       return <WideBar cfg={cfg} position="top"/>;
+    case 'wide-bottom':    return <WideBar cfg={cfg} position="bottom"/>;
+    case 'wide-pill':      return <WidePill cfg={cfg}/>;
+    case 'ribbon':         return <Ribbon cfg={cfg}/>;
+    case 'tag':            return <TagShape cfg={cfg}/>;
+    case 'text-center':    return null;
+    case 'text-top':       return null;
+    case 'text-bottom':    return null;
+    case 'text-dividers':  return <Dividers cfg={cfg}/>;
+    case 'text-stacked':   return null;
+    default:               return <CircleShape cfg={cfg}/>;
+  }
+}
+
+const centerBox = { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)' };
+
+function CircleShape({ cfg }) {
+  const size = 280 * cfg.sizeScale;
+  const glow = cfg.goldIntensity ? `0 8px 32px ${hexA(cfg.accent.fg, 0.28 * cfg.goldIntensity)}` : 'none';
+  return <div style={{ ...centerBox, width: size, height: size, borderRadius: '50%', background: cfg.accent.fg, boxShadow: glow }}/>;
+}
+function CircleRing({ cfg }) {
+  const size = 280 * cfg.sizeScale;
+  return <div style={{ ...centerBox, width: size, height: size, borderRadius: '50%', border: `2px solid ${cfg.accent.fg}`, background: cfg.bg.bg === 'transparent' ? 'transparent' : hexA(cfg.accent.fg, 0.04) }}/>;
+}
+function CircleDouble({ cfg }) {
+  const s1 = 300 * cfg.sizeScale;
+  const s2 = 250 * cfg.sizeScale;
+  return (
+    <>
+      <div style={{ ...centerBox, width: s1, height: s1, borderRadius: '50%', border: `1px solid ${cfg.accent.fg}` }}/>
+      <div style={{ ...centerBox, width: s2, height: s2, borderRadius: '50%', background: cfg.accent.fg }}/>
+    </>
+  );
+}
+function CircleHalf({ cfg }) {
+  const size = 340 * cfg.sizeScale;
+  return <div style={{ position: 'absolute', left: '50%', top: 40, transform: 'translateX(-50%)', width: size, height: size, borderRadius: '50%', background: cfg.accent.fg, clipPath: 'inset(0 0 50% 0)' }}/>;
+}
+function Starburst({ cfg }) {
+  const size = 300 * cfg.sizeScale;
+  const spikes = 18;
+  return (
+    <div style={{ ...centerBox, width: size, height: size }}>
+      <svg width={size} height={size} viewBox="0 0 200 200">
+        {Array.from({ length: spikes }).map((_, i) => {
+          const a = (Math.PI * 2 * i) / spikes;
+          const x1 = 100 + Math.cos(a) * 62;
+          const y1 = 100 + Math.sin(a) * 62;
+          const x2 = 100 + Math.cos(a) * 96;
+          const y2 = 100 + Math.sin(a) * 96;
+          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={cfg.accent.fg} strokeWidth="7" strokeLinecap="round"/>;
+        })}
+        <circle cx="100" cy="100" r="62" fill={cfg.accent.fg}/>
+      </svg>
+    </div>
+  );
+}
+function SquareShape({ cfg }) {
+  const size = 300 * cfg.sizeScale;
+  return <div style={{ ...centerBox, width: size, height: size, background: cfg.accent.fg }}/>;
+}
+function SquareOutline({ cfg }) {
+  const size = 300 * cfg.sizeScale;
+  return <div style={{ ...centerBox, width: size, height: size, border: `2px solid ${cfg.accent.fg}` }}/>;
+}
+function SquareRounded({ cfg }) {
+  const size = 300 * cfg.sizeScale;
+  return <div style={{ ...centerBox, width: size, height: size, background: cfg.accent.fg, borderRadius: 24 }}/>;
+}
+function Diamond({ cfg }) {
+  const size = 220 * cfg.sizeScale;
+  return <div style={{ ...centerBox, width: size, height: size, background: cfg.accent.fg, transform: 'translate(-50%, -50%) rotate(45deg)' }}/>;
+}
+function Hexagon({ cfg }) {
+  const size = 300 * cfg.sizeScale;
+  return <div style={{ ...centerBox, width: size, height: size * 0.866, background: cfg.accent.fg, clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }}/>;
+}
+function WideBar({ cfg, position }) {
+  const pos = position === 'top' ? { top: 40 } : { bottom: 40 };
+  return <div style={{ position: 'absolute', left: 12, right: 12, ...pos, height: 100, background: cfg.accent.fg }}/>;
+}
+function WidePill({ cfg }) {
+  return <div style={{ position: 'absolute', left: 12, right: 12, top: '50%', transform: 'translateY(-50%)', height: 110, background: cfg.accent.fg, borderRadius: 999 }}/>;
+}
+function Ribbon({ cfg }) {
+  const height = 110;
+  return (
+    <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', transform: 'translateY(-50%)', height }}>
+      <div style={{ position: 'absolute', left: 0, top: height + 2, width: 20, height: 20, background: hexA(cfg.accent.fg, 0.6), clipPath: 'polygon(0 0, 100% 0, 100% 100%)' }}/>
+      <div style={{ position: 'absolute', right: 0, top: height + 2, width: 20, height: 20, background: hexA(cfg.accent.fg, 0.6), clipPath: 'polygon(0 0, 100% 0, 0 100%)' }}/>
+      <div style={{ width: '100%', height, background: cfg.accent.fg }}/>
+    </div>
+  );
+}
+function TagShape({ cfg }) {
+  const size = 260 * cfg.sizeScale;
+  return (
+    <div style={{ ...centerBox, width: size, height: size * 1.2 }}>
+      <div style={{ position: 'absolute', inset: 0, background: cfg.accent.fg, clipPath: 'polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%)' }}/>
+      <div style={{ position: 'absolute', left: '50%', top: 18, transform: 'translateX(-50%)', width: 14, height: 14, borderRadius: '50%', background: cfg.bg.bg === 'transparent' ? '#fff' : cfg.bg.bg, border: `1px solid ${hexA(cfg.accent.ink, 0.3)}` }}/>
+    </div>
+  );
+}
+function Dividers({ cfg }) {
+  return (
+    <>
+      <div style={{ position: 'absolute', left: '50%', top: '30%', transform: 'translateX(-50%)', width: 48, height: 1, background: cfg.accent.fg }}/>
+      <div style={{ position: 'absolute', left: '50%', top: '70%', transform: 'translateX(-50%)', width: 48, height: 1, background: cfg.accent.fg }}/>
+    </>
+  );
+}
+
+Object.assign(window, { Banner, hexA, TEXT_FIELDS, defaultPosition, textStyle, resolveColor, W, H });
+
+</script>
+<script type="text/babel" data-src="src/preview.jsx">
+/* Preview stage:
+   - Checkerboard backdrop (9:16)
+   - The <Banner/> underneath
+   - If editable=true, overlays each active text field with:
+       · a draggable frame (drag anywhere on the text to move)
+       · a corner handle to resize (scale via size multiplier)
+       · click to select; selected field shows blue outline
+   Text positions are stored as {x, y, size, visible} where x,y ∈ [0..1]
+*/
+
+function PreviewStage({ cfg, onChange, bannerRef, editable, selected, onSelect }) {
+  const checker = `
+    linear-gradient(45deg, #EDE9E2 25%, transparent 25%),
+    linear-gradient(-45deg, #EDE9E2 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #EDE9E2 75%),
+    linear-gradient(-45deg, transparent 75%, #EDE9E2 75%)
+  `;
+  // The banner canvas is a fixed 360x640. The phone-screen can be slightly
+  // different (340x760 at the moment). Wrap banner + overlay in a single
+  // 360x640 element centered in the phone-screen so their coordinate systems
+  // are IDENTICAL — otherwise the edit overlay is offset from the rendered text.
+  return (
+    <div style={{
+      position: 'absolute', inset: 0,
+      background: '#F7F5F1',
+      backgroundImage: checker,
+      backgroundSize: '20px 20px',
+      backgroundPosition: '0 0, 0 10px, 10px -10px, -10px 0',
+      overflow: 'hidden',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+    }}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onSelect && onSelect(null);
+      }}>
+      <div style={{ position: 'relative', width: 360, height: 640, flex: '0 0 auto', minWidth: 360 }}
+        onMouseDown={(e) => { if (e.target === e.currentTarget) onSelect && onSelect(null); }}>
+        <div ref={bannerRef} style={{ position: 'absolute', inset: 0 }}>
+          <Banner cfg={cfg} />
+        </div>
+        {editable && (
+          <EditOverlay cfg={cfg} onChange={onChange} selected={selected} onSelect={onSelect}/>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function EditOverlay({ cfg, onChange, selected, onSelect }) {
+  return (
+    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+      {TEXT_FIELDS.map(f => {
+        const v = cfg[f.key];
+        if (!v) return null;
+        const pos = cfg.positions?.[f.key] || DEFAULT_POSITIONS[f.key];
+        if (pos.visible === false) return null;
+        return (
+          <DraggableText key={f.key}
+            field={f}
+            value={v}
+            pos={pos}
+            cfg={cfg}
+            selected={selected === f.key}
+            onSelect={() => onSelect(f.key)}
+            onChange={(np) => {
+              onChange({ ...cfg, positions: { ...cfg.positions, [f.key]: np } });
+            }}/>
+        );
+      })}
+    </div>
+  );
+}
+
+function DraggableText({ field, value, pos, cfg, selected, onSelect, onChange }) {
+  const ref = React.useRef(null);
+  const [drag, setDrag] = React.useState(null);
+
+  const startDrag = (e) => {
+    e.preventDefault(); e.stopPropagation();
+    onSelect();
+    const parent = ref.current.parentElement.getBoundingClientRect();
+    const startX = e.clientX, startY = e.clientY;
+    const startPos = { ...pos };
+    const onMove = (ev) => {
+      const dx = (ev.clientX - startX) / parent.width;
+      const dy = (ev.clientY - startY) / parent.height;
+      const nx = Math.max(0, Math.min(1, startPos.x + dx));
+      const ny = Math.max(0, Math.min(1, startPos.y + dy));
+      onChange({ ...startPos, x: nx, y: ny });
+    };
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
+
+  const startResize = (e) => {
+    e.preventDefault(); e.stopPropagation();
+    onSelect();
+    const rect = ref.current.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const startDist = Math.hypot(e.clientX - cx, e.clientY - cy);
+    const startSize = pos.size || 1;
+    const onMove = (ev) => {
+      const d = Math.hypot(ev.clientX - cx, ev.clientY - cy);
+      const newSize = Math.max(0.3, Math.min(3, startSize * (d / startDist)));
+      onChange({ ...pos, size: newSize });
+    };
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
+
+  // Style mirrors textStyle() but without pointer-events:none so we can grab
+  const w = field.weight ?? cfg.fontWeight;
+  const fam = cfg.fonts?.[field.key];
+  const famDef = FONT_FAMILIES.find(x => x.id === fam) || FONT_FAMILIES.find(x => x.id === cfg.fontFamily) || FONT_FAMILIES[0];
+  const textS = {
+    position: 'absolute',
+    left: `${pos.x * 100}%`,
+    top: `${pos.y * 100}%`,
+    transform: 'translate(-50%, -50%)',
+    fontSize: field.baseSize * pos.size,
+    fontWeight: w,
+    fontFamily: famDef.family,
+    letterSpacing: field.tracking,
+    textTransform: field.upper ? 'uppercase' : 'none',
+    color: 'transparent',           // invisible text; banner layer shows the real one
+    textAlign: 'center',
+    whiteSpace: 'pre-wrap',
+    lineHeight: field.key === 'headline' ? 1.2 : 1.4,
+    maxWidth: W - 32,               // mirror banner exactly, so wrapping matches
+    padding: 0,                     // no padding → hit box matches rendered text
+    cursor: 'move',
+    pointerEvents: 'auto',
+    userSelect: 'none',
+    // Frame uses outline (doesn't affect layout/size), so hit area == text area
+    outline: selected ? '1.5px dashed var(--gold)' : '1.5px dashed transparent',
+    outlineOffset: 2,
+    zIndex: selected ? 2 : 1,
+  };
+  const labelS = {
+    position: 'absolute',
+    top: -20, left: '50%',
+    transform: 'translateX(-50%)',
+    fontSize: 9, letterSpacing: '0.18em',
+    background: 'var(--gold)', color: '#fff',
+    padding: '2px 6px', borderRadius: 2,
+    fontFamily: 'var(--font-sans)',
+    textTransform: 'uppercase',
+    pointerEvents: 'none',
+    whiteSpace: 'nowrap',
+  };
+  const handleS = {
+    position: 'absolute',
+    right: -9, bottom: -9,
+    width: 14, height: 14,
+    background: '#fff',
+    border: '1.5px solid var(--gold)',
+    borderRadius: 2,
+    cursor: 'nwse-resize',
+    pointerEvents: 'auto',
+  };
+
+  // hover helper — light border even when not selected
+  const [hover, setHover] = React.useState(false);
+  if (!selected && hover) {
+    textS.outline = '1.5px dashed rgba(200,169,106,0.5)';
+  }
+
+  return (
+    <div ref={ref} style={textS}
+      onMouseDown={startDrag}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      onClick={(e) => { e.stopPropagation(); onSelect(); }}>
+      {value}
+      {selected && <div style={labelS}>{field.label}</div>}
+      {selected && <div style={handleS} onMouseDown={startResize}/>}
+    </div>
+  );
+}
+
+Object.assign(window, { PreviewStage });
+
+</script>
+<script type="text/babel" data-src="src/step1_shape.jsx">
+/* Step 1: Shape selection — 20 shapes, grouped by family + accent color picker */
+
+function Step1Shape({ cfg, onChange }) {
+  const [family, setFamily] = React.useState(
+    SHAPES.find(s => s.id === cfg.shapeId)?.family || 'circle'
+  );
+  const filtered = SHAPES.filter(s => s.family === family);
+
+  return (
+    <div>
+      <div className="field">
+        <div className="field-label">STEP 01 · 形 & カラー</div>
+        <div className="field-hint">カテゴリを切り替えて、好きな形を選択</div>
+      </div>
+
+      <div className="field">
+        <div className="seg" style={{ width: '100%', display: 'flex' }}>
+          {FAMILIES.map(f => (
+            <button key={f.id}
+              className={family === f.id ? 'active' : ''}
+              style={{ flex: 1 }}
+              onClick={() => setFamily(f.id)}>
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="variation-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+        {filtered.map(sh => {
+          const tileCfg = {
+            ...cfg, shapeId: sh.id,
+            eyebrow: '', headline: sh.label, subhead: '', price: '',
+            fontWeight: 500, sizeScale: 0.7, goldIntensity: 1,
+          };
+          return (
+            <div key={sh.id}
+              className={`var-tile ${cfg.shapeId === sh.id ? 'active' : ''}`}
+              style={{ background: cfg.bg.bg === 'transparent' ? '#F7F5F1' : cfg.bg.bg, aspectRatio: '1 / 1' }}
+              onClick={() => onChange({ ...cfg, shapeId: sh.id })}>
+              <div className="tile-inner" style={{ transform: 'scale(0.22)', width: 'calc(100% / 0.22)', height: 'calc(100% / 0.22)' }}>
+                <div style={{ width: 360, height: 640, background: cfg.bg.bg === 'transparent' ? '#F7F5F1' : cfg.bg.bg, position: 'relative' }}>
+                  <Banner cfg={tileCfg}/>
+                </div>
+              </div>
+              <div style={{ position: 'absolute', left: 6, bottom: 6, fontSize: 9, letterSpacing: '0.1em', color: cfg.bg.fg === '#FFFFFF' ? '#000' : '#fff', background: 'rgba(0,0,0,0.55)', padding: '2px 6px' }}>{sh.label}</div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="section-divider">シェイプカラー</div>
+      <div className="field">
+        <div className="field-hint" style={{ marginBottom: 10 }}>ド派手OK。ライブで一瞬で目を引く色を。</div>
+        <div className="swatch-row" style={{ gap: 8 }}>
+          {ACCENT_PRESETS.map(a => (
+            <div key={a.id}
+              className={`swatch ${cfg.accent?.id === a.id ? 'active' : ''}`}
+              style={{
+                background: a.fg,
+                border: a.fg === '#FFFFFF' || a.fg === '#F7F5F1' ? '1px solid var(--theme-line-strong)' : undefined,
+                width: 34, height: 34,
+              }}
+              title={a.label}
+              onClick={() => onChange({ ...cfg, accent: a })}/>
+          ))}
+        </div>
+        <div style={{ fontSize: 11, color: 'var(--theme-fg-2)', marginTop: 8, letterSpacing: '0.04em' }}>
+          選択中: <b style={{ color: cfg.accent.fg === '#FFFFFF' ? 'var(--theme-ink)' : cfg.accent.fg }}>{cfg.accent.label}</b>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Step1Shape });
+
+</script>
+<script type="text/babel" data-src="src/step2_text.jsx">
+/* Step 2: Text — per-field controls including color, font, size, position. */
+
+const TEXT_COLOR_SWATCHES = [
+  { id: 'accent',  label: 'シェイプ色と同じ', kind: 'token' },
+  { id: 'fg',      label: '背景に合わせる',   kind: 'token' },
+  { id: 'ink',     label: '黒',               hex: '#0A0A0A' },
+  { id: 'white',   label: '白',               hex: '#FFFFFF' },
+  // Vivid direct-hex options — "ド派手" inline
+  { id: '#E5002D', label: 'レッド',     hex: '#E5002D' },
+  { id: '#FF2D87', label: 'ピンク',     hex: '#FF2D87' },
+  { id: '#D500F9', label: 'マゼンタ',   hex: '#D500F9' },
+  { id: '#6A00E0', label: 'パープル',   hex: '#6A00E0' },
+  { id: '#0055FF', label: 'コバルト',   hex: '#0055FF' },
+  { id: '#00D4FF', label: 'シアン',     hex: '#00D4FF' },
+  { id: '#C6FF00', label: 'ライム',     hex: '#C6FF00' },
+  { id: '#00FF85', label: 'ネオン',     hex: '#00FF85' },
+  { id: '#FFD400', label: 'イエロー',   hex: '#FFD400' },
+  { id: '#FF6A00', label: 'オレンジ',   hex: '#FF6A00' },
+  { id: '#C8A96A', label: 'ゴールド',   hex: '#C8A96A' },
+];
+
+function swatchBg(s, cfg) {
+  if (s.kind === 'token' && s.id === 'accent') return cfg.accent.fg;
+  if (s.kind === 'token' && s.id === 'fg')     return cfg.bg.fg === '#FFFFFF' ? '#0A0A0A' : cfg.bg.fg;
+  return s.hex;
+}
+
+function FieldCard({ f, cfg, onChange, selected, onSelect }) {
+  const pos = cfg.positions?.[f.key] || DEFAULT_POSITIONS[f.key];
+  const v = cfg[f.key] || '';
+  const curColor = cfg.colors?.[f.key] ?? 'accent';
+  const curFont  = cfg.fonts?.[f.key]  ?? cfg.fontFamily ?? 'noto';
+
+  const setText = (t) => onChange({ ...cfg, [f.key]: t });
+  const setPos = (np) => onChange({ ...cfg, positions: { ...cfg.positions, [f.key]: np } });
+  const setSize = (s) => setPos({ ...pos, size: s });
+  const toggleVisible = () => setPos({ ...pos, visible: !(pos.visible !== false) });
+  const resetPos = () => setPos({ ...DEFAULT_POSITIONS[f.key] });
+  const setColor = (id) => onChange({ ...cfg, colors: { ...cfg.colors, [f.key]: id } });
+  const setFont  = (id) => onChange({ ...cfg, fonts:  { ...cfg.fonts,  [f.key]: id } });
+
+  const isVisible = pos.visible !== false;
+  const fontDef = FONT_FAMILIES.find(x => x.id === curFont) || FONT_FAMILIES[0];
+
+  return (
+    <div className={`field-card ${selected ? 'sel' : ''} ${!isVisible ? 'hidden' : ''}`}
+      onClick={() => onSelect(f.key)}>
+      <div className="field-card-head">
+        <div className="field-card-title">
+          <span className="dot" style={{ background: selected ? 'var(--gold)' : 'var(--theme-line-strong)' }}/>
+          {f.label}
+        </div>
+        <div className="field-card-actions">
+          <button className="mini-btn" onClick={(e) => { e.stopPropagation(); resetPos(); }} title="位置とサイズを戻す">↻</button>
+          <button className={`mini-btn toggle ${isVisible ? 'on' : 'off'}`}
+            title={isVisible ? 'クリックで非表示に' : 'クリックで表示に'}
+            onClick={(e) => { e.stopPropagation(); toggleVisible(); }}>
+            {isVisible ? '👁 表示中' : '🚫 非表示'}
+          </button>
+        </div>
+      </div>
+      {f.multiline ? (
+        <textarea className="text-area" value={v} placeholder={f.placeholder}
+          style={{ fontFamily: fontDef.family }}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={() => onSelect(f.key)}/>
+      ) : (
+        <input className="text-input" type="text" value={v} placeholder={f.placeholder}
+          style={{ fontFamily: fontDef.family }}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={() => onSelect(f.key)}/>
+      )}
+      <div className="slider-row compact">
+        <div className="slider-tag">サイズ</div>
+        <input type="range" min="0.5" max="2.5" step="0.05" className="slider"
+          value={pos.size}
+          onChange={(e) => setSize(parseFloat(e.target.value))}/>
+        <div className="slider-value">{Math.round(pos.size * 100)}%</div>
+      </div>
+
+      {/* color row */}
+      <div className="mini-label">カラー</div>
+      <div className="swatch-row" style={{ gap: 6, marginBottom: 8, flexWrap: 'wrap' }}>
+        {TEXT_COLOR_SWATCHES.map(s => (
+          <div key={s.id}
+            className={`swatch tiny ${curColor === s.id ? 'active' : ''}`}
+            style={{
+              background: swatchBg(s, cfg),
+              border: (swatchBg(s, cfg) === '#FFFFFF') ? '1px solid var(--theme-line-strong)' : undefined,
+            }}
+            title={s.label}
+            onClick={(e) => { e.stopPropagation(); setColor(s.id); }}/>
+        ))}
+      </div>
+
+      {/* font row — compact select */}
+      <div className="mini-label">フォント</div>
+      <select className="font-select" value={curFont}
+        onClick={(e) => e.stopPropagation()}
+        onChange={(e) => setFont(e.target.value)}
+        style={{ fontFamily: fontDef.family }}>
+        {FONT_FAMILIES.map(ff => (
+          <option key={ff.id} value={ff.id} style={{ fontFamily: ff.family }}>
+            {ff.label}（{ff.mood}）
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+const STEP2_FIELDS = [
+  { key: 'eyebrow',  label: '上の小さい英字', placeholder: 'LIMITED', multiline: false },
+  { key: 'headline', label: '大見出し',        placeholder: '商品名', multiline: true },
+  { key: 'subhead',  label: '補足テキスト',    placeholder: '30%OFF など', multiline: true },
+  { key: 'price',    label: '価格 / 数字',     placeholder: '¥29,800', multiline: false },
+];
+
+function Step2Text({ cfg, onChange, selected, onSelect }) {
+  return (
+    <div>
+      <div className="field">
+        <div className="field-label">STEP 02 · テキスト</div>
+        <div className="field-hint">各テキストは<b>プレビュー上でドラッグ</b>で移動、<b>右下ハンドル</b>でサイズ調整。カラー・フォントも個別に設定できます。</div>
+      </div>
+
+      {STEP2_FIELDS.map(f => (
+        <FieldCard key={f.key} f={f} cfg={cfg} onChange={onChange}
+          selected={selected === f.key}
+          onSelect={onSelect}/>
+      ))}
+
+      <div className="section-divider">タイポ（全体ウェイト）</div>
+      <div className="field">
+        <div className="chip-group">
+          {FONT_WEIGHTS.map(w => (
+            <button key={w.id}
+              className={`chip ${cfg.fontWeight === w.id ? 'active' : ''}`}
+              style={{ fontWeight: w.id }}
+              onClick={() => onChange({ ...cfg, fontWeight: w.id })}>{w.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <button className="btn ghost small" style={{ width: '100%', marginTop: 12 }}
+        onClick={() => {
+          onChange({ ...cfg, positions: JSON.parse(JSON.stringify(DEFAULT_POSITIONS)) });
+        }}>全テキストの位置とサイズをリセット</button>
+    </div>
+  );
+}
+
+Object.assign(window, { Step2Text });
+
+</script>
+<script type="text/babel" data-src="src/step3_image.jsx">
+/* Step 3: Image upload */
+
+function Step3Image({ cfg, onChange }) {
+  const handleFile = (file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => onChange({ ...cfg, productImage: e.target.result });
+    reader.readAsDataURL(file);
+  };
+  const removeImage = () => onChange({ ...cfg, productImage: null });
+
+  return (
+    <div>
+      <div className="field">
+        <div className="field-label">STEP 03 · 画像（任意）</div>
+        <div className="field-hint">背景・装飾として配置（対応シェイプのみ）</div>
+      </div>
+
+      <div className="field">
+        <label className="image-slot" style={{ aspectRatio: '1/1', cursor: 'pointer' }}
+          onDragOver={(e) => { e.preventDefault(); }}
+          onDrop={(e) => { e.preventDefault(); handleFile(e.dataTransfer.files[0]); }}>
+          <input type="file" accept="image/*" style={{ display: 'none' }}
+            onChange={(e) => handleFile(e.target.files[0])}/>
+          {cfg.productImage ? (
+            <>
+              <img src={cfg.productImage} alt=""/>
+              <button className="remove-img" onClick={(e) => { e.preventDefault(); removeImage(); }}>×</button>
+            </>
+          ) : (
+            <>
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="0"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <div>クリック / ドラッグで画像</div>
+              <div style={{ fontSize: 9, opacity: 0.6 }}>推奨: 透過PNG</div>
+            </>
+          )}
+        </label>
+      </div>
+
+      <div style={{ fontSize: 12, color: 'var(--theme-fg-2)', lineHeight: 1.7, marginTop: 16 }}>
+        ※ 画像はブラウザ内で処理されます。サーバーには送信されません。<br/>
+        ※ 画像なしでも書き出し可能です。
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Step3Image });
+
+</script>
+<script type="text/babel" data-src="src/step4_export.jsx">
+/* Step 4: PNG export
+   ----------------------------------------------------------
+   Google Fonts served via <link> aren't visible to html-to-image's
+   automatic font-embed logic (cross-origin stylesheet rules throw on
+   access). We manually fetch the CSS, transform every url(...) into
+   an inlined base64 data URI, and pass the resulting CSS as
+   fontEmbedCSS so the exported PNG always uses the right typefaces.
+*/
+
+let _fontEmbedCache = null;
+
+async function buildFontEmbedCSS() {
+  if (_fontEmbedCache) return _fontEmbedCache;
+  // Collect every Google-Fonts stylesheet link in the document
+  const links = [...document.querySelectorAll('link[rel="stylesheet"]')]
+    .map(l => l.href)
+    .filter(h => h.includes('fonts.googleapis.com'));
+  let combined = '';
+  for (const href of links) {
+    try {
+      // Google Fonts serves a different (woff2) CSS for modern UAs;
+      // we fetch with explicit User-Agent-proxy via a credentialless fetch.
+      const cssRes = await fetch(href);
+      let css = await cssRes.text();
+      // Inline every url(https://fonts.gstatic.com/...) as data URI
+      const urlRe = /url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g;
+      const urls = [...css.matchAll(urlRe)].map(m => m[1]);
+      // Fetch every unique font file in parallel
+      const uniq = [...new Set(urls)];
+      const dataMap = {};
+      await Promise.all(uniq.map(async u => {
+        try {
+          const r = await fetch(u);
+          const blob = await r.blob();
+          const b64 = await new Promise((res, rej) => {
+            const fr = new FileReader();
+            fr.onload = () => res(fr.result);
+            fr.onerror = rej;
+            fr.readAsDataURL(blob);
+          });
+          dataMap[u] = b64;
+        } catch (e) { /* skip — unused glyph range */ }
+      }));
+      css = css.replace(urlRe, (m, u) => dataMap[u] ? `url(${dataMap[u]})` : m);
+      combined += '\n' + css;
+    } catch (e) {
+      console.warn('font embed fetch failed', href, e);
+    }
+  }
+  _fontEmbedCache = combined;
+  return combined;
+}
+
+function Step4Export({ cfg, bannerRef, onToast }) {
+  const [busy, setBusy] = React.useState(false);
+  const [scale, setScale] = React.useState(3);
+  const [includeBg, setIncludeBg] = React.useState(false);
+
+  const download = async () => {
+    if (!bannerRef.current) return;
+    setBusy(true);
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      onToast && onToast('フォントを埋め込み中...');
+      const fontEmbedCSS = await buildFontEmbedCSS();
+
+      const node = bannerRef.current;
+      const opts = {
+        pixelRatio: scale,
+        backgroundColor: includeBg && cfg.bg.bg !== 'transparent' ? cfg.bg.bg : null,
+        cacheBust: true,
+        fontEmbedCSS,
+      };
+      // Double-render — first pass triggers late font metric resolution
+      await window.htmlToImage.toPng(node, opts);
+      const dataUrl = await window.htmlToImage.toPng(node, opts);
+      const link = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0,16).replace(/[:T-]/g,'');
+      link.download = `banner_${cfg.shapeId}_${stamp}.png`;
+      link.href = dataUrl;
+      link.click();
+      onToast && onToast('PNG を書き出しました');
+    } catch (e) {
+      console.error(e);
+      onToast && onToast('エラー: ' + e.message);
+    }
+    setBusy(false);
+  };
+
+  const dims = { w: 360 * scale, h: 640 * scale };
+
+  return (
+    <div>
+      <div className="field">
+        <div className="field-label">STEP 04 · 書き出し</div>
+        <div className="field-hint">PNG画像として保存します</div>
+      </div>
+
+      <div className="field">
+        <div className="field-label">解像度</div>
+        <div className="seg">
+          {[{v:1,l:'1x'},{v:2,l:'2x'},{v:3,l:'3x'},{v:4,l:'4x'}].map(s => (
+            <button key={s.v} className={scale === s.v ? 'active' : ''}
+              onClick={() => setScale(s.v)}>{s.l}</button>
+          ))}
+        </div>
+        <div style={{ fontSize: 10, color: 'var(--theme-fg-2)', marginTop: 6, fontVariantNumeric: 'tabular-nums' }}>
+          出力: {Math.round(dims.w)} × {Math.round(dims.h)} px
+        </div>
+      </div>
+
+      <div className="field">
+        <div className="field-label">背景</div>
+        <div className="seg">
+          <button className={!includeBg ? 'active' : ''} onClick={() => setIncludeBg(false)}>透過</button>
+          <button className={includeBg ? 'active' : ''} onClick={() => setIncludeBg(true)}>背景色込み</button>
+        </div>
+      </div>
+
+      <button className="btn gold" style={{ width: '100%', padding: '14px' }}
+        onClick={download} disabled={busy}>
+        {busy ? '書き出し中...' : '↓  PNG をダウンロード'}
+      </button>
+    </div>
+  );
+}
+
+Object.assign(window, { Step4Export });
+
+</script>
+<script type="text/babel" data-src="src/tweaks.jsx">
+/* Tweaks */
+
+function TweaksWindow({ settings, onChange, onClose }) {
+  return (
+    <div className="tweaks-window">
+      <h4>
+        <span>TWEAKS</span>
+        <button onClick={onClose}>×</button>
+      </h4>
+      <div className="tweak-row">
+        <div className="field-label">ゴールドの影の強さ</div>
+        <div className="slider-row">
+          <input type="range" min="0" max="1.6" step="0.05" className="slider"
+            value={settings.goldIntensity}
+            onChange={(e) => onChange({ ...settings, goldIntensity: parseFloat(e.target.value) })}/>
+          <div className="slider-value">{Math.round(settings.goldIntensity * 100)}%</div>
+        </div>
+      </div>
+      <div className="tweak-row">
+        <div className="field-label">ツールテーマ</div>
+        <div className="seg">
+          <button className={!settings.dark ? 'active' : ''} onClick={() => onChange({ ...settings, dark: false })}>ライト</button>
+          <button className={settings.dark ? 'active' : ''} onClick={() => onChange({ ...settings, dark: true })}>ダーク</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { TweaksWindow });
+
+</script>
+<script type="text/babel" data-src="src/app.jsx">
+/* Main App — simplified: no templates, just shapes */
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "goldIntensity": 1,
+  "dark": false
+}/*EDITMODE-END*/;
+
+const STEPS = [
+  { id: 1, name: '形' },
+  { id: 2, name: 'テキスト' },
+  { id: 3, name: '画像' },
+  { id: 4, name: '書き出し' },
+];
+
+function makeInitialCfg() {
+  return {
+    shapeId: 'circle',
+    ...DEFAULT_TEXT,
+    positions: JSON.parse(JSON.stringify(DEFAULT_POSITIONS)),
+    colors: { eyebrow: 'accent', headline: 'fg', subhead: 'fg', price: 'accent' },
+    fonts:  { eyebrow: 'noto', headline: 'noto', subhead: 'noto', price: 'noto' },
+    fontFamily: 'noto',
+    accent: ACCENT_PRESETS[0],
+    bg: BG_PRESETS[0],
+    fontWeight: 500,
+    sizeScale: 1,
+    productImage: null,
+  };
+}
+
+function App() {
+  const [cfg, setCfg] = React.useState(() => {
+    try {
+      const saved = localStorage.getItem('banner-cfg-v2');
+      if (saved) return JSON.parse(saved);
+    } catch(e) {}
+    return makeInitialCfg();
+  });
+  const [step, setStep] = React.useState(1);
+  const [tweaks, setTweaks] = React.useState(TWEAK_DEFAULTS);
+  const [toast, setToast] = React.useState(null);
+  const [selectedField, setSelectedField] = React.useState('headline');
+  const bannerRef = React.useRef(null);
+
+  // Ensure positions exists on loaded configs
+  React.useEffect(() => {
+    if (!cfg.positions) {
+      setCfg({ ...cfg, positions: JSON.parse(JSON.stringify(DEFAULT_POSITIONS)) });
+    }
+  }, []);
+
+  React.useEffect(() => {
+    document.documentElement.style.setProperty('--gold-intensity', tweaks.goldIntensity);
+    document.documentElement.classList.toggle('dark', tweaks.dark);
+  }, [tweaks]);
+
+  React.useEffect(() => {
+    try { localStorage.setItem('banner-cfg-v2', JSON.stringify(cfg)); } catch(e) {}
+  }, [cfg]);
+
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 2000);
+  };
+
+  const bannerCfg = { ...cfg, goldIntensity: tweaks.goldIntensity };
+
+  return (
+    <div className="app" data-screen-label="Banner Studio" style={{ gridTemplateColumns: '1fr 420px' }}>
+      <div className="topbar" style={{ gridColumn: '1 / -1' }}>
+        <div className="brand">
+          <div className="app-name">BANNER <b>STUDIO</b></div>
+        </div>
+        <div className="topbar-actions">
+          <div className="help">9:16 · PNG Export</div>
+          <button className="btn ghost small" onClick={() => {
+            if (confirm('リセットしますか？')) { setCfg(makeInitialCfg()); setStep(1); }
+          }}>リセット</button>
+        </div>
+      </div>
+
+      <div className="stage">
+        <div className="stage-meta">
+          <div><span className="label">PREVIEW</span></div>
+          <div><span className="value">9:16 · 360 × 640</span></div>
+        </div>
+        <div className="phone-shell">
+          <div className="phone-screen">
+            <PreviewStage
+              cfg={bannerCfg}
+              onChange={setCfg}
+              bannerRef={bannerRef}
+              editable={step === 2}
+              selected={step === 2 ? selectedField : null}
+              onSelect={setSelectedField}/>
+          </div>
+        </div>
+      </div>
+
+      <div className="panel">
+        <div className="steps">
+          {STEPS.map(s => (
+            <button key={s.id}
+              className={`step-tab ${step === s.id ? 'active' : ''} ${step > s.id ? 'done' : ''}`}
+              onClick={() => setStep(s.id)}>
+              <span className="n">STEP {String(s.id).padStart(2, '0')}</span>
+              <span className="name">{s.name}</span>
+            </button>
+          ))}
+        </div>
+        <div className="panel-body">
+          {step === 1 && <Step1Shape cfg={cfg} onChange={setCfg}/>}
+          {step === 2 && <Step2Text cfg={cfg} onChange={setCfg}
+            selected={selectedField} onSelect={setSelectedField}/>}
+          {step === 3 && <Step3Image cfg={cfg} onChange={setCfg}/>}
+          {step === 4 && <Step4Export cfg={bannerCfg} bannerRef={bannerRef} onToast={showToast}/>}
+        </div>
+        <div className="panel-footer">
+          <button className="btn ghost small"
+            disabled={step <= 1}
+            onClick={() => setStep(Math.max(1, step - 1))}>← 戻る</button>
+          {step < 4 && (
+            <button className="btn small" onClick={() => setStep(Math.min(4, step + 1))}>
+              次へ →
+            </button>
+          )}
+        </div>
+      </div>
+
+      {toast && <div className="toast">{toast}</div>}
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App/>);
+
+</script>
+</body>
+</html>
